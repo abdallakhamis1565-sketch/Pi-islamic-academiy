@@ -1,139 +1,90 @@
 
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nibraas Islamic</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f2;color:#173b2d}
-header{background:#075b40;color:white;text-align:center;padding:28px 12px}
-header h1{font-size:30px;margin:8px}
-header p{color:#e7d49a}
-nav{display:flex;flex-wrap:wrap;justify-content:center;background:#06432f}
-nav a{color:white;text-decoration:none;padding:13px;font-size:14px}
-.hero{text-align:center;padding:35px 15px;background:#e5efdf}
-.hero h2{color:#075b40}
-.container{max-width:950px;margin:auto;padding:15px}
-.card{background:white;padding:20px;margin:14px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
-h2,h3{color:#08734d}
-button{background:#08734d;color:white;border:0;padding:12px 18px;border-radius:7px;margin:5px;cursor:pointer}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #bbb;border-radius:6px}
-footer{background:#06432f;color:white;text-align:center;padding:22px;margin-top:30px}
-.arabic{font-size:23px;direction:rtl;line-height:2}
+body{margin:0;font-family:Arial;background:#f2f7f2;color:#173d2b}
+header{background:#075b38;color:white;text-align:center;padding:25px}
+header h1{margin:0;color:#f5d76e}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px}
+nav button{padding:15px;background:#087344;color:white;border:0;border-radius:8px;font-size:16px}
+main{padding:18px}
+.section{display:none;background:white;padding:18px;border-radius:10px}
+.section.active{display:block}
+input,textarea{width:95%;padding:12px;margin:8px 0;border:1px solid #aaa;border-radius:6px}
+.action{background:#087344;color:white;padding:12px;border:0;border-radius:6px}
+footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
 <body>
+
 <header>
-<h1>نِبْرَاسُ الإِسْلَامِي</h1>
-<h1>NIBRAAS ISLAMIC</h1>
-<p>Elimu ya Kiislamu kwa watoto na watu wazima</p>
+<h1>نِبْرَاسُ الإِسْلَامِ</h1>
+<h2>NIBRAAS ISLAMIC</h2>
+<p>Elimu ya Kiislamu kwa wote</p>
 </header>
+
 <nav>
-<a href="#nyumbani">Nyumbani</a>
-<a href="#quran">Qur'an</a>
-<a href="#hadith">Hadithi</a>
-<a href="#fiqh">Fiqh</a>
-<a href="#sira">Sira</a>
-<a href="#arabic">Kiarabu</a>
-<a href="#maktaba">Maktaba</a>
-<a href="#mitihani">Mitihani</a>
+<button onclick="showPage('masomo')">Masomo</button>
+<button onclick="showPage('maktaba')">Maktaba</button>
+<button onclick="showPage('mitihani')">Mitihani</button>
+<button onclick="showPage('wanafunzi')">Wanafunzi na Walimu</button>
 </nav>
-<div class="hero" id="nyumbani">
-<h2>Karibu Nibraas Islamic</h2>
-<p>Jifunze Qur'an, Hadithi, Fiqh, Sira na Lugha ya Kiarabu.</p>
-<p class="arabic">طَلَبُ الْعِلْمِ نُورٌ</p>
-</div>
-<main class="container">
-<section class="card" id="quran">
-<h2>📖 Qur'an Tukufu</h2>
-<p>Sehemu ya kujifunza kusoma, kuhifadhi na kuelewa Qur'an.</p>
+
+<main>
+<section id="masomo" class="section active">
+<h2>Masomo</h2>
+<p>Qur'an, Hadithi, Fiqhi, Sira na Lugha ya Kiarabu.</p>
 </section>
-<section class="card" id="hadith">
-<h2>📚 Hadithi</h2>
-<p>Masomo ya Hadithi na mafunzo yake katika maisha ya Muislamu.</p>
+
+<section id="maktaba" class="section">
+<h2>Maktaba</h2>
+<textarea id="kitabu" placeholder="Andika maudhui ya kitabu"></textarea>
+<button class="action" onclick="save('vitabu','kitabu')">Hifadhi</button>
+<div id="vitabu"></div>
 </section>
-<section class="card" id="fiqh">
-<h2>⚖️ Fiqh</h2>
-<p>Masomo ya ibada, twahara, swala na hukumu za Kiislamu.</p>
+
+<section id="mitihani" class="section">
+<h2>Mitihani</h2>
+<input id="swali" placeholder="Andika swali la mtihani">
+<button class="action" onclick="save('maswali','swali')">Hifadhi swali</button>
+<div id="maswali"></div>
 </section>
-<section class="card" id="sira">
-<h2>🕌 Sira</h2>
-<p>Historia ya Mtume Muhammad ﷺ na maisha ya Maswahaba.</p>
-</section>
-<section class="card" id="arabic">
-<h2>🔤 Lugha ya Kiarabu</h2>
-<p>Herufi, kusoma, kuandika, Imla na sarufi ya Kiarabu.</p>
-</section>
-<section class="card" id="maktaba">
-<h2>📕 Maktaba ya Kidijitali</h2>
-<p>Sehemu ya vitabu na nyenzo za kujifunzia.</p>
-</section>
-<section class="card" id="mitihani">
-<h2>📝 Mitihani ya Wanafunzi</h2>
-<p>Jina la mwanafunzi:</p>
-<input id="student" placeholder="Andika jina la mwanafunzi">
-<p>Chagua darasa:</p>
-<select id="class">
-<option>Darasa la Kwanza</option>
-<option>Darasa la Pili</option>
-<option>Darasa la Tatu</option>
-<option>Darasa la Nne</option>
-<option>Darasa la Tano</option>
-</select>
-<p>Andika jibu lako:</p>
-<textarea id="answer" placeholder="Andika jibu hapa"></textarea>
-<button onclick="submitExam()">Wasilisha</button>
-<p id="result"></p>
-</section>
-<section class="card">
-<h2>👨‍🏫 Walimu na Wanafunzi</h2>
-<p>Sehemu ya usimamizi wa walimu, wanafunzi na maendeleo yao.</p>
-</section>
-<section class="card">
-<h2>🏅 Vyeti</h2>
-<p>Sehemu ya taarifa za vyeti vya wanafunzi waliohitimu.</p>
+
+<section id="wanafunzi" class="section">
+<h2>Wanafunzi na Walimu</h2>
+<input id="jina" placeholder="Jina la mwanafunzi au mwalimu">
+<input id="darasa" placeholder="Darasa">
+<button class="action" onclick="save('wanafunzi','jina')">Hifadhi taarifa</button>
+<div id="orodha"></div>
 </section>
 </main>
-<footer>
-<h3>NIBRAAS ISLAMIC</h3>
-<p>Elimu • Maadili • Uongofu</p>
-<p>© 2026 Nibraas Islamic</p>
-</footer>
+
+<footer>NIBRAAS ISLAMIC © 2026</footer>
+
 <script>
-function submitExam(){
-let name=document.getElementById('student').value;
-let answer=document.getElementById('answer').value;
-if(!name||!answer){
-document.getElementById('result').innerText='Tafadhali jaza jina na jibu.';
-return;
+function showPage(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
-document.getElementById('result').innerText='Asante '+name+'. Jibu limepokelewa kwenye ukurasa huu.';
+function save(key,id){
+let value=document.getElementById(id).value.trim();
+if(!value){alert('Tafadhali jaza taarifa');return;}
+let old=JSON.parse(localStorage.getItem(key)||'[]');
+old.push(value);
+localStorage.setItem(key,JSON.stringify(old));
+document.getElementById(id).value='';
+display(key);
 }
+function display(key){
+let el=document.getElementById(key==='vitabu'?'vitabu':key==='maswali'?'maswali':'orodha');
+let data=JSON.parse(localStorage.getItem(key)||'[]');
+el.innerHTML=data.map(x=>'<p>'+x+'</p>').join('');
+}
+['vitabu','maswali','wanafunzi'].forEach(display);
 </script>
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDu2-MsnRhaPo1wMFGMfoexcgFnsxKfvaY",
-  authDomain: "nibraas-islamic.firebaseapp.com",
-  projectId: "nibraas-islamic",
-  storageBucket: "nibraas-islamic.firebasestorage.app",
-  messagingSenderId: "396462529306",
-  appId: "1:396462529306:web:3547c06a020b8cf7e22aa3",
-  measurementId: "G-7TTJFG5F63"
-};
-  apiKey: "WEKA_API_KEY",
-  authDomain: "WEKA_AUTH_DOMAIN",
-  projectId: "WEKA_PROJECT_ID",
-  storageBucket: "WEKA_STORAGE_BUCKET",
-  messagingSenderId: "WEKA_MESSAGING_SENDER_ID",
-  appId: "WEKA_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
 </body>
 </html>
