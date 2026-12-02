@@ -1,521 +1,116 @@
 
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#075b43">
-<title>P. ISLAMIC ACADEMY</title>
-
+<title>Nibraas Islamic</title>
 <style>
-:root {
-  --green:#075b43;
-  --dark:#043d30;
-  --gold:#d6ad45;
-  --light:#f3f8f4;
-  --white:#ffffff;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:#23352d;
-}
-header {
-  background:linear-gradient(135deg,var(--dark),var(--green));
-  color:white;
-  padding:25px 16px;
-  text-align:center;
-  border-bottom:4px solid var(--gold);
-}
-.logo {
-  width:65px;height:65px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  margin:auto;
-  font-size:30px;
-}
-header h1 {margin:12px 0 5px;font-size:23px}
-header p {margin:5px;font-size:13px}
-nav {
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:12px;
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:5;
-  box-shadow:0 2px 7px #0001;
-}
-nav button {
-  flex-shrink:0;
-  border:0;
-  background:#e6f0e9;
-  color:var(--green);
-  padding:11px 14px;
-  border-radius:8px;
-  font-weight:bold;
-}
-nav button.active {
-  background:var(--green);
-  color:white;
-}
-main {
-  max-width:950px;
-  margin:auto;
-  padding:16px;
-}
-.section {display:none}
-.section.active {display:block}
-.hero {
-  background:linear-gradient(120deg,#075b43,#13845e);
-  color:white;
-  border-radius:15px;
-  padding:25px 18px;
-  margin-bottom:18px;
-}
-.hero h2 {margin-top:0}
-.card {
-  background:white;
-  padding:17px;
-  border-radius:12px;
-  margin-bottom:13px;
-  box-shadow:0 2px 9px #0000000d;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
-  gap:12px;
-}
-.subject {
-  border-left:4px solid var(--gold);
-  cursor:pointer;
-  transition:.2s;
-}
-.subject:hover {transform:translateY(-3px)}
-.subject .symbol {font-size:28px}
-.subject h3 {color:var(--green);margin:8px 0}
-h2,h3 {color:var(--green)}
-button {
-  cursor:pointer;
-}
-.action {
-  background:var(--green);
-  color:white;
-  border:0;
-  padding:11px 17px;
-  border-radius:7px;
-  margin-top:8px;
-}
-.gold {background:var(--gold);color:#263326}
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  margin:7px 0 13px;
-  border:1px solid #ccd8cf;
-  border-radius:7px;
-  font-size:15px;
-}
-label {font-weight:bold;font-size:14px}
-.lesson {
-  border-left:4px solid var(--green);
-  background:white;
-  padding:14px;
-  margin:10px 0;
-  border-radius:8px;
-}
-.lesson h3 {margin-top:0}
-.notice {
-  background:#fff8df;
-  padding:13px;
-  border-radius:8px;
-  border-left:4px solid var(--gold);
-}
-footer {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:23px 12px;
-  margin-top:35px;
-}
-.small {font-size:12px;color:#777}
-[dir="rtl"] {text-align:right}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f2;color:#173b2d}
+header{background:#075b40;color:white;text-align:center;padding:28px 12px}
+header h1{font-size:30px;margin:8px}
+header p{color:#e7d49a}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#06432f}
+nav a{color:white;text-decoration:none;padding:13px;font-size:14px}
+.hero{text-align:center;padding:35px 15px;background:#e5efdf}
+.hero h2{color:#075b40}
+.container{max-width:950px;margin:auto;padding:15px}
+.card{background:white;padding:20px;margin:14px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+h2,h3{color:#08734d}
+button{background:#08734d;color:white;border:0;padding:12px 18px;border-radius:7px;margin:5px;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #bbb;border-radius:6px}
+footer{background:#06432f;color:white;text-align:center;padding:22px;margin-top:30px}
+.arabic{font-size:23px;direction:rtl;line-height:2}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">📖</div>
-  <h1>P. ISLAMIC ACADEMY</h1>
-  <p>مركز التعليم الإسلامي والمكتبة الرقمية</p>
-  <p>Kituo cha Elimu ya Kiislamu na Maktaba ya Kidijitali</p>
+<h1>نِبْرَاسُ الإِسْلَامِي</h1>
+<h1>NIBRAAS ISLAMIC</h1>
+<p>Elimu ya Kiislamu kwa watoto na watu wazima</p>
 </header>
-
 <nav>
-  <button class="active" onclick="showPage('home',this)">Nyumbani</button>
-  <button onclick="showPage('subjects',this)">Masomo</button>
-  <button onclick="showPage('exams',this)">Mitihani</button>
-  <button onclick="showPage('results',this)">Matokeo</button>
-  <button onclick="showPage('teacher',this)">Mwalimu</button>
-  <button onclick="showPage('about',this)">Kuhusu</button>
+<a href="#nyumbani">Nyumbani</a>
+<a href="#quran">Qur'an</a>
+<a href="#hadith">Hadithi</a>
+<a href="#fiqh">Fiqh</a>
+<a href="#sira">Sira</a>
+<a href="#arabic">Kiarabu</a>
+<a href="#maktaba">Maktaba</a>
+<a href="#mitihani">Mitihani</a>
 </nav>
-
-<main>
-
-<!-- HOME -->
-<section id="home" class="section active">
-
-<div class="hero">
-  <h2>Karibu P. Islamic Academy</h2>
-  <p>Jifunze Qur'an, Hadithi, Fiqhi, Sira na lugha ya Kiarabu popote ulipo.</p>
-  <button class="action gold" onclick="showPage('subjects')">
-    Anza Kujifunza
-  </button>
+<div class="hero" id="nyumbani">
+<h2>Karibu Nibraas Islamic</h2>
+<p>Jifunze Qur'an, Hadithi, Fiqh, Sira na Lugha ya Kiarabu.</p>
+<p class="arabic">طَلَبُ الْعِلْمِ نُورٌ</p>
 </div>
-
-<div class="grid">
-  <div class="card">
-    <h3>📚 Masomo</h3>
-    <p>Masomo mbalimbali ya Kiislamu.</p>
-  </div>
-  <div class="card">
-    <h3>📝 Mitihani</h3>
-    <p>Sehemu ya majaribio na tathmini.</p>
-  </div>
-  <div class="card">
-    <h3>🎓 Matokeo</h3>
-    <p>Angalia matokeo ya wanafunzi.</p>
-  </div>
-  <div class="card">
-    <h3>👨‍🏫 Walimu</h3>
-    <p>Usimamizi wa masomo.</p>
-  </div>
-</div>
-
-<div class="notice">
-  <strong>Elimu ni nuru.</strong>
-  <p>Tujiendeleze katika elimu yenye manufaa kwa dunia na Akhera.</p>
-</div>
-
+<main class="container">
+<section class="card" id="quran">
+<h2>📖 Qur'an Tukufu</h2>
+<p>Sehemu ya kujifunza kusoma, kuhifadhi na kuelewa Qur'an.</p>
 </section>
-
-<!-- SUBJECTS -->
-<section id="subjects" class="section">
-<h2>📚 Masomo Yetu</h2>
-<p>Chagua somo unalotaka kujifunza.</p>
-
-<div class="grid" id="subjectList"></div>
-
-<div id="lessonArea"></div>
+<section class="card" id="hadith">
+<h2>📚 Hadithi</h2>
+<p>Masomo ya Hadithi na mafunzo yake katika maisha ya Muislamu.</p>
 </section>
-
-<!-- EXAMS -->
-<section id="exams" class="section">
-<h2>📝 Mitihani na Tathmini</h2>
-
-<div class="card">
-<p>Karibu katika sehemu ya mitihani.</p>
-<label>Jina la mwanafunzi</label>
-<input id="examName" placeholder="Andika jina lako">
-
-<label>Chagua somo</label>
-<select id="examSubject">
-<option>Qur'an</option>
-<option>Hadithi</option>
-<option>Fiqhi</option>
-<option>Sira</option>
-<option>Kiarabu</option>
+<section class="card" id="fiqh">
+<h2>⚖️ Fiqh</h2>
+<p>Masomo ya ibada, twahara, swala na hukumu za Kiislamu.</p>
+</section>
+<section class="card" id="sira">
+<h2>🕌 Sira</h2>
+<p>Historia ya Mtume Muhammad ﷺ na maisha ya Maswahaba.</p>
+</section>
+<section class="card" id="arabic">
+<h2>🔤 Lugha ya Kiarabu</h2>
+<p>Herufi, kusoma, kuandika, Imla na sarufi ya Kiarabu.</p>
+</section>
+<section class="card" id="maktaba">
+<h2>📕 Maktaba ya Kidijitali</h2>
+<p>Sehemu ya vitabu na nyenzo za kujifunzia.</p>
+</section>
+<section class="card" id="mitihani">
+<h2>📝 Mitihani ya Wanafunzi</h2>
+<p>Jina la mwanafunzi:</p>
+<input id="student" placeholder="Andika jina la mwanafunzi">
+<p>Chagua darasa:</p>
+<select id="class">
+<option>Darasa la Kwanza</option>
+<option>Darasa la Pili</option>
+<option>Darasa la Tatu</option>
+<option>Darasa la Nne</option>
+<option>Darasa la Tano</option>
 </select>
-
-<label>Swali: Nguzo za Uislamu ni ngapi?</label>
-<select id="answer">
-<option value="">Chagua jibu</option>
-<option value="3">Tatu</option>
-<option value="5">Tano</option>
-<option value="7">Saba</option>
-</select>
-
-<button class="action" onclick="submitExam()">Wasilisha Jibu</button>
-<div id="examFeedback"></div>
-</div>
+<p>Andika jibu lako:</p>
+<textarea id="answer" placeholder="Andika jibu hapa"></textarea>
+<button onclick="submitExam()">Wasilisha</button>
+<p id="result"></p>
 </section>
-
-<!-- RESULTS -->
-<section id="results" class="section">
-<h2>🎓 Matokeo ya Wanafunzi</h2>
-
-<div class="card">
-<label>Tafuta jina la mwanafunzi</label>
-<input id="searchResult" placeholder="Andika jina..." oninput="displayResults()">
-<div id="resultList"></div>
-</div>
+<section class="card">
+<h2>👨‍🏫 Walimu na Wanafunzi</h2>
+<p>Sehemu ya usimamizi wa walimu, wanafunzi na maendeleo yao.</p>
 </section>
-
-<!-- TEACHER -->
-<section id="teacher" class="section">
-<h2>👨‍🏫 Eneo la Mwalimu</h2>
-
-<div class="notice">
-  Hili ni eneo la majaribio. Halina mfumo wa uthibitishaji wa walimu bado.
-</div>
-
-<div class="card">
-<h3>Ongeza Somo Jipya</h3>
-
-<label>Jina la somo</label>
-<select id="newSubject">
-<option>Qur'an</option>
-<option>Hadithi</option>
-<option>Fiqhi</option>
-<option>Sira</option>
-<option>Kiarabu</option>
-</select>
-
-<label>Kichwa cha mada</label>
-<input id="lessonTitle" placeholder="Mfano: Nguzo za Swala">
-
-<label>Maudhui ya somo</label>
-<textarea id="lessonContent" rows="5" placeholder="Andika maelezo ya somo hapa..."></textarea>
-
-<button class="action" onclick="addLesson()">Hifadhi Somo</button>
-</div>
-
-<div class="card">
-<h3>Masomo Yaliyoongezwa</h3>
-<div id="teacherLessons"></div>
-</div>
+<section class="card">
+<h2>🏅 Vyeti</h2>
+<p>Sehemu ya taarifa za vyeti vya wanafunzi waliohitimu.</p>
 </section>
-
-<!-- ABOUT -->
-<section id="about" class="section">
-<h2>ℹ️ Kuhusu Academy</h2>
-<div class="card">
-<h3>P. ISLAMIC ACADEMY</h3>
-<p>Ni kituo cha elimu ya Kiislamu kinacholenga kutoa elimu kwa njia ya kidijitali.</p>
-<p>Malengo yetu ni:</p>
-<ul>
-<li>Kueneza elimu ya Qur'an.</li>
-<li>Kufundisha Hadithi.</li>
-<li>Kukuza elimu ya Fiqhi.</li>
-<li>Kufundisha Sira ya Mtume ﷺ.</li>
-<li>Kukuza lugha ya Kiarabu.</li>
-<li>Kuwezesha wanafunzi kufanya mitihani.</li>
-</ul>
-</div>
-
-<div class="card">
-<h3>Pi Network</h3>
-<p>Uunganishaji wa Pi Network Login utaongezwa baada ya kuweka mipangilio rasmi ya Pi Developer Portal.</p>
-<button class="action" onclick="alert('Pi Authentication bado haijaunganishwa. Tutaiweka katika hatua ya Pi Developer Portal.')">
-Pi Network Login
-</button>
-</div>
-</section>
-
 </main>
-
 <footer>
-<h3>P. ISLAMIC ACADEMY</h3>
-<p>العلم نور</p>
-<p>Elimu ni nuru</p>
-<p class="small">© 2026 P. Islamic Academy</p>
+<h3>NIBRAAS ISLAMIC</h3>
+<p>Elimu • Maadili • Uongofu</p>
+<p>© 2026 Nibraas Islamic</p>
 </footer>
-
 <script>
-const subjects = [
- {name:"Qur'an",icon:"📖"},
- {name:"Hadithi",icon:"📜"},
- {name:"Fiqhi",icon:"⚖️"},
- {name:"Sira",icon:"🕌"},
- {name:"Kiarabu",icon:"🔤"}
-];
-
-const initialLessons = [
- {subject:"Qur'an",title:"Utangulizi wa Qur'an",content:"Qur'an ni Kitabu cha Allah kilichoteremshwa kwa Mtume Muhammad ﷺ."},
- {subject:"Hadithi",title:"Maana ya Hadithi",content:"Hadithi ni yale yaliyopokelewa kuhusu kauli, vitendo na maelekezo ya Mtume ﷺ."},
- {subject:"Fiqhi",title:"Nguzo za Swala",content:"Swala ni ibada muhimu katika Uislamu. Mwanafunzi ajifunze masharti na nguzo zake."},
- {subject:"Sira",title:"Kuzaliwa kwa Mtume ﷺ",content:"Jifunze historia ya maisha ya Mtume Muhammad ﷺ."},
- {subject:"Kiarabu",title:"Herufi za Kiarabu",content:"Jifunze herufi za Kiarabu na namna ya kuzitamka."}
-];
-
-function getLessons(){
- try{
-  return JSON.parse(localStorage.getItem("pia_lessons")) || initialLessons;
- }catch(e){return initialLessons;}
-}
-
-function getResults(){
- try{
-  return JSON.parse(localStorage.getItem("pia_results")) || [];
- }catch(e){return [];}
-}
-
-function saveLessons(data){
- localStorage.setItem("pia_lessons",JSON.stringify(data));
-}
-
-function showPage(id,btn){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn) btn.classList.add("active");
-
- if(id==="subjects") renderSubjects();
- if(id==="teacher") renderTeacher();
- if(id==="results") displayResults();
-
- window.scrollTo(0,0);
-}
-
-function renderSubjects(){
- const area=document.getElementById("subjectList");
- area.innerHTML="";
-
- subjects.forEach(s=>{
-  area.innerHTML+=`
-  <div class="card subject" onclick="openSubject('${s.name}')">
-    <div class="symbol">${s.icon}</div>
-    <h3>${s.name}</h3>
-    <p>Fungua masomo</p>
-  </div>`;
- });
-}
-
-function openSubject(name){
- const lessons=getLessons().filter(l=>l.subject===name);
- const area=document.getElementById("lessonArea");
-
- area.innerHTML=`<h2>${name}</h2>`;
-
- if(lessons.length===0){
-  area.innerHTML+="<p>Hakuna mada zilizoongezwa bado.</p>";
- }
-
- lessons.forEach(l=>{
-  area.innerHTML+=`
-  <div class="lesson">
-   <h3>${escapeHTML(l.title)}</h3>
-   <p>${escapeHTML(l.content).replace(/\n/g,"<br>")}</p>
-  </div>`;
- });
-
- area.scrollIntoView({behavior:"smooth"});
-}
-
-function addLesson(){
- const subject=document.getElementById("newSubject").value;
- const title=document.getElementById("lessonTitle").value.trim();
- const content=document.getElementById("lessonContent").value.trim();
-
- if(!title || !content){
-  alert("Tafadhali jaza kichwa na maudhui ya somo.");
-  return;
- }
-
- const lessons=getLessons();
- lessons.push({subject,title,content});
- saveLessons(lessons);
-
- document.getElementById("lessonTitle").value="";
- document.getElementById("lessonContent").value="";
-
- alert("Somo limehifadhiwa.");
- renderTeacher();
-}
-
-function renderTeacher(){
- const area=document.getElementById("teacherLessons");
- area.innerHTML="";
-
- getLessons().forEach((l,i)=>{
-  area.innerHTML+=`
-  <div class="lesson">
-   <strong>${escapeHTML(l.subject)}</strong>
-   <p>${escapeHTML(l.title)}</p>
-   <button class="action" onclick="deleteLesson(${i})">Futa</button>
-  </div>`;
- });
-}
-
-function deleteLesson(index){
- if(!confirm("Una uhakika wa kufuta somo hili?"))return;
- const lessons=getLessons();
- lessons.splice(index,1);
- saveLessons(lessons);
- renderTeacher();
-}
-
 function submitExam(){
- const name=document.getElementById("examName").value.trim();
- const answer=document.getElementById("answer").value;
- const subject=document.getElementById("examSubject").value;
- const feedback=document.getElementById("examFeedback");
-
- if(!name || !answer){
-  alert("Jaza jina na uchague jibu.");
-  return;
- }
-
- const correct=answer==="5";
- const result={
-  name,subject,
-  score:correct?100:0,
-  grade:correct?"A":"F",
-  status:correct?"Pass":"Fail",
-  date:new Date().toLocaleDateString()
- };
-
- const results=getResults();
- results.push(result);
- localStorage.setItem("pia_results",JSON.stringify(results));
-
- feedback.innerHTML=`
- <div class="notice">
- <h3>${correct?"Hongera!":"Endelea kujifunza."}</h3>
- <p>Alama: ${result.score}%</p>
- <p>Grade: ${result.grade}</p>
- <p>${result.status}</p>
- </div>`;
-
- document.getElementById("answer").value="";
+let name=document.getElementById('student').value;
+let answer=document.getElementById('answer').value;
+if(!name||!answer){
+document.getElementById('result').innerText='Tafadhali jaza jina na jibu.';
+return;
 }
-
-function displayResults(){
- const area=document.getElementById("resultList");
- const query=(document.getElementById("searchResult").value||"").toLowerCase();
-
- const results=getResults().filter(r=>r.name.toLowerCase().includes(query));
-
- if(!results.length){
-  area.innerHTML="<p>Hakuna matokeo yaliyopatikana.</p>";
-  return;
- }
-
- area.innerHTML=results.map(r=>`
- <div class="lesson">
- <strong>${escapeHTML(r.name)}</strong>
- <p>Somo: ${escapeHTML(r.subject)}</p>
- <p>Alama: ${r.score}% | Grade: ${r.grade}</p>
- <p>Hali: ${r.status}</p>
- <p class="small">${escapeHTML(r.date)}</p>
- </div>`).join("");
+document.getElementById('result').innerText='Asante '+name+'. Jibu limepokelewa kwenye ukurasa huu.';
 }
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-renderSubjects();
 </script>
-
 </body>
 </html>
