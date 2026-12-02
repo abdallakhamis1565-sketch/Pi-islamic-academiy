@@ -112,5 +112,28 @@ return;
 document.getElementById('result').innerText='Asante '+name+'. Jibu limepokelewa kwenye ukurasa huu.';
 }
 </script>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDu2-MsnRhaPo1wMFGMfoexcgFnsxKfvaY",
+  authDomain: "nibraas-islamic.firebaseapp.com",
+  projectId: "nibraas-islamic",
+  storageBucket: "nibraas-islamic.firebasestorage.app",
+  messagingSenderId: "396462529306",
+  appId: "1:396462529306:web:3547c06a020b8cf7e22aa3",
+  measurementId: "G-7TTJFG5F63"
+};
+  apiKey: "WEKA_API_KEY",
+  authDomain: "WEKA_AUTH_DOMAIN",
+  projectId: "WEKA_PROJECT_ID",
+  storageBucket: "WEKA_STORAGE_BUCKET",
+  messagingSenderId: "WEKA_MESSAGING_SENDER_ID",
+  appId: "WEKA_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 </body>
 </html>
