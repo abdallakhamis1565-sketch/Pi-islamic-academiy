@@ -6,85 +6,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nibraas Islamic</title>
 <style>
-body{margin:0;font-family:Arial;background:#f2f7f2;color:#173d2b}
-header{background:#075b38;color:white;text-align:center;padding:25px}
-header h1{margin:0;color:#f5d76e}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px}
-nav button{padding:15px;background:#087344;color:white;border:0;border-radius:8px;font-size:16px}
-main{padding:18px}
-.section{display:none;background:white;padding:18px;border-radius:10px}
-.section.active{display:block}
-input,textarea{width:95%;padding:12px;margin:8px 0;border:1px solid #aaa;border-radius:6px}
-.action{background:#087344;color:white;padding:12px;border:0;border-radius:6px}
-footer{text-align:center;padding:20px;color:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f3;color:#173b2b}
+header{background:linear-gradient(135deg,#06452e,#087b4c);color:white;padding:28px 15px;text-align:center}
+.logo{font-size:38px;color:#f3d47b}
+header h1{color:#f3d47b;margin:8px}
+header p{margin:5px}
+.welcome{padding:20px}
+.welcome h2{color:#075b38}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
+.item{background:white;border-radius:13px;padding:20px 10px;text-align:center;box-shadow:0 2px 8px #0001;border-bottom:3px solid #cba64b;cursor:pointer}
+.item .symbol{font-size:30px}
+.item h3{font-size:15px;margin:10px 0 0}
+.item p{font-size:12px;color:#777}
+.page{display:none;padding:20px;background:white;margin:15px;border-radius:12px}
+.page.active{display:block}
+.back{background:#087344;color:white;padding:10px 18px;border:0;border-radius:7px}
+footer{text-align:center;padding:25px;background:#06452e;color:white;margin-top:25px}
 </style>
 </head>
 <body>
 
 <header>
+<div class="logo">۞</div>
 <h1>نِبْرَاسُ الإِسْلَامِ</h1>
 <h2>NIBRAAS ISLAMIC</h2>
+<p>منارة العلم والهداية</p>
 <p>Elimu ya Kiislamu kwa wote</p>
 </header>
 
-<nav>
-<button onclick="showPage('masomo')">Masomo</button>
-<button onclick="showPage('maktaba')">Maktaba</button>
-<button onclick="showPage('mitihani')">Mitihani</button>
-<button onclick="showPage('wanafunzi')">Wanafunzi na Walimu</button>
-</nav>
+<div id="home">
+<div class="welcome">
+<h2>Assalamu Alaykum ورحمة الله وبركاته</h2>
+<p>Karibu Nibraas Islamic. Jifunze, fundisha na pata elimu ya Kiislamu.</p>
+</div>
 
-<main>
-<section id="masomo" class="section active">
-<h2>Masomo</h2>
-<p>Qur'an, Hadithi, Fiqhi, Sira na Lugha ya Kiarabu.</p>
-</section>
+<div class="grid">
+<div class="item" onclick="openPage('quran')">
+<div class="symbol">📖</div><h3>Qur'an</h3><p>Masomo ya Qur'an</p>
+</div>
+<div class="item" onclick="openPage('hadithi')">
+<div class="symbol">📚</div><h3>Hadithi</h3><p>Elimu ya Hadithi</p>
+</div>
+<div class="item" onclick="openPage('fiqhi')">
+<div class="symbol">⚖️</div><h3>Fiqhi</h3><p>Masuala ya Fiqhi</p>
+</div>
+<div class="item" onclick="openPage('sira')">
+<div class="symbol">🕌</div><h3>Sira</h3><p>Historia ya Mtume</p>
+</div>
+<div class="item" onclick="openPage('arabic')">
+<div class="symbol">🔤</div><h3>Lugha ya Kiarabu</h3><p>Jifunze Kiarabu</p>
+</div>
+<div class="item" onclick="openPage('library')">
+<div class="symbol">📕</div><h3>Maktaba</h3><p>Vitabu vya Kiislamu</p>
+</div>
+<div class="item" onclick="openPage('exam')">
+<div class="symbol">📝</div><h3>Mitihani</h3><p>Jaribio na tathmini</p>
+</div>
+<div class="item" onclick="openPage('students')">
+<div class="symbol">👨‍🎓</div><h3>Wanafunzi</h3><p>Usajili na taarifa</p>
+</div>
+<div class="item" onclick="openPage('teachers')">
+<div class="symbol">👨‍🏫</div><h3>Walimu</h3><p>Taarifa za walimu</p>
+</div>
+<div class="item" onclick="openPage('results')">
+<div class="symbol">🏆</div><h3>Matokeo</h3><p>Matokeo ya mitihani</p>
+</div>
+<div class="item" onclick="openPage('certificates')">
+<div class="symbol">🎓</div><h3>Vyeti</h3><p>Vyeti vya wanafunzi</p>
+</div>
+<div class="item" onclick="openPage('about')">
+<div class="symbol">ℹ️</div><h3>Kuhusu Sisi</h3><p>Historia ya Nibraas</p>
+</div>
+</div>
+</div>
 
-<section id="maktaba" class="section">
-<h2>Maktaba</h2>
-<textarea id="kitabu" placeholder="Andika maudhui ya kitabu"></textarea>
-<button class="action" onclick="save('vitabu','kitabu')">Hifadhi</button>
-<div id="vitabu"></div>
-</section>
+<div id="quran" class="page"><button class="back" onclick="home()">Rudi</button><h2>📖 Qur'an</h2><p>Sehemu ya masomo ya Qur'an na usomaji.</p></div>
+<div id="hadithi" class="page"><button class="back" onclick="home()">Rudi</button><h2>📚 Hadithi</h2><p>Masomo ya Hadithi za Mtume ﷺ.</p></div>
+<div id="fiqhi" class="page"><button class="back" onclick="home()">Rudi</button><h2>⚖️ Fiqhi</h2><p>Masomo ya Fiqhi.</p></div>
+<div id="sira" class="page"><button class="back" onclick="home()">Rudi</button><h2>🕌 Sira</h2><p>Historia ya Mtume ﷺ.</p></div>
+<div id="arabic" class="page"><button class="back" onclick="home()">Rudi</button><h2>🔤 Lugha ya Kiarabu</h2><p>Masomo ya lugha ya Kiarabu.</p></div>
+<div id="library" class="page"><button class="back" onclick="home()">Rudi</button><h2>📕 Maktaba</h2><p>Karibu kwenye maktaba ya vitabu.</p></div>
+<div id="exam" class="page"><button class="back" onclick="home()">Rudi</button><h2>📝 Mitihani</h2><p>Sehemu ya mitihani na tathmini.</p></div>
+<div id="students" class="page"><button class="back" onclick="home()">Rudi</button><h2>👨‍🎓 Wanafunzi</h2><p>Usajili na taarifa za wanafunzi.</p></div>
+<div id="teachers" class="page"><button class="back" onclick="home()">Rudi</button><h2>👨‍🏫 Walimu</h2><p>Taarifa za walimu.</p></div>
+<div id="results" class="page"><button class="back" onclick="home()">Rudi</button><h2>🏆 Matokeo</h2><p>Matokeo ya wanafunzi.</p></div>
+<div id="certificates" class="page"><button class="back" onclick="home()">Rudi</button><h2>🎓 Vyeti</h2><p>Sehemu ya vyeti.</p></div>
+<div id="about" class="page"><button class="back" onclick="home()">Rudi</button><h2>ℹ️ Kuhusu Sisi</h2><p>Nibraas Islamic ni jukwaa la elimu ya Kiislamu.</p></div>
 
-<section id="mitihani" class="section">
-<h2>Mitihani</h2>
-<input id="swali" placeholder="Andika swali la mtihani">
-<button class="action" onclick="save('maswali','swali')">Hifadhi swali</button>
-<div id="maswali"></div>
-</section>
-
-<section id="wanafunzi" class="section">
-<h2>Wanafunzi na Walimu</h2>
-<input id="jina" placeholder="Jina la mwanafunzi au mwalimu">
-<input id="darasa" placeholder="Darasa">
-<button class="action" onclick="save('wanafunzi','jina')">Hifadhi taarifa</button>
-<div id="orodha"></div>
-</section>
-</main>
-
-<footer>NIBRAAS ISLAMIC © 2026</footer>
+<footer>
+<strong>NIBRAAS ISLAMIC</strong>
+<p>منارة العلم والهداية</p>
+<p>© 2026 Haki zote zimehifadhiwa</p>
+</footer>
 
 <script>
-function showPage(id){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+function openPage(id){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
 }
-function save(key,id){
-let value=document.getElementById(id).value.trim();
-if(!value){alert('Tafadhali jaza taarifa');return;}
-let old=JSON.parse(localStorage.getItem(key)||'[]');
-old.push(value);
-localStorage.setItem(key,JSON.stringify(old));
-document.getElementById(id).value='';
-display(key);
+function home(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('home').style.display='block';
+window.scrollTo(0,0);
 }
-function display(key){
-let el=document.getElementById(key==='vitabu'?'vitabu':key==='maswali'?'maswali':'orodha');
-let data=JSON.parse(localStorage.getItem(key)||'[]');
-el.innerHTML=data.map(x=>'<p>'+x+'</p>').join('');
-}
-['vitabu','maswali','wanafunzi'].forEach(display);
 </script>
 </body>
 </html>
